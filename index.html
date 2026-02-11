@@ -11,244 +11,138 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        /* --- RESET & BASIC STYLES --- */
+        /* --- ESTILOS GENERALES --- */
         :root {
-            --primary-color: #4CAF50; /* Verde fresco compatible con el logo original */
-            --secondary-color: #2E7D32; /* Verde oscuro */
-            --accent-color: #FF9800; /* Naranja */
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #FF9800;
             --text-dark: #333;
-            --text-light: #f4f4f4;
             --white: #ffffff;
             --gray-bg: #f9f9f9;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--white);
-            overflow-x: hidden;
-        }
-
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-dark); background-color: var(--white); overflow-x: hidden; }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
         ul { list-style: none; }
         img { max-width: 100%; height: auto; display: block; }
 
-        /* --- HEADER & NAVIGATION --- */
+        /* --- HEADER --- */
         header {
             background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            transition: 0.3s;
-            padding: 0.5rem 0; /* Un poco menos de padding vertical para ajustar el logo */
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            padding: 1rem 0;
         }
 
         .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 5%;
-            max-width: 1200px;
-            margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; max-width: 1200px; margin: 0 auto;
         }
 
-        /* ESTILO DEL LOGO ORIGINAL */
+        /* LOGO ESTILO TEXTO (A prueba de fallos) */
         .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
             display: flex;
             align-items: center;
+            gap: 10px;
+            letter-spacing: -1px;
         }
+        .logo i { color: var(--primary-color); }
 
-        .logo-img {
-            height: 70px; /* Altura controlada para que no rompa el menú */
-            width: auto;
-            object-fit: contain;
-        }
-
-        .nav-group {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { font-weight: 500; color: var(--text-dark); position: relative; font-size: 0.95rem; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; position: relative; }
+        .nav-links a:hover { color: var(--primary-color); }
         
-        .nav-links a::after {
-            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0;
-            background-color: var(--primary-color); transition: width 0.3s;
-        }
-        .nav-links a:hover::after { width: 100%; }
-
-        .lang-selector {
-            font-size: 0.9rem; font-weight: 600; border-left: 2px solid #ddd;
-            padding-left: 15px; margin-left: 15px; cursor: pointer; display: flex; align-items: center;
-        }
-        .lang-selector span.active { color: var(--primary-color); }
-        .lang-selector span:hover { color: var(--secondary-color); }
-
         .cta-btn {
             background-color: var(--primary-color); color: var(--white) !important;
             padding: 0.6rem 1.5rem; border-radius: 30px; font-weight: 600 !important;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
         }
         .cta-btn:hover { background-color: var(--secondary-color); transform: translateY(-2px); }
-        .cta-btn::after { display: none; }
 
-        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-dark); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO --- */
         .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
-            background-size: cover; background-attachment: fixed; background-position: center;
-            height: 100vh; display: flex; align-items: center; justify-content: center;
-            text-align: center; color: var(--white); padding: 0 20px;
+            /* Fondo de alta fiabilidad */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center; height: 100vh;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white);
         }
-        .hero-content h1 { font-size: 4rem; margin-bottom: 1rem; line-height: 1.1; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
-        .hero-content p { font-size: 1.3rem; margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; font-weight: 300; }
-        .hero-btn {
-            background-color: var(--accent-color); color: var(--white); padding: 1rem 2.5rem;
-            border-radius: 50px; font-size: 1.1rem; font-weight: 600; display: inline-block;
-            box-shadow: 0 5px 20px rgba(255, 152, 0, 0.4); transition: 0.3s;
-        }
-        .hero-btn:hover { background-color: #e68900; transform: translateY(-3px); }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero-btn { background-color: var(--accent-color); color: var(--white); padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; display: inline-block; }
 
-        /* --- SECTIONS COMMON --- */
-        .section { padding: 7rem 5%; max-width: 1200px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 4rem; }
-        .section-title h2 { font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 1rem; }
-        .section-title .line { width: 80px; height: 4px; background-color: var(--primary-color); margin: 0 auto; border-radius: 2px; }
+        /* --- SECTIONS --- */
+        .section { padding: 6rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.5rem; color: var(--secondary-color); }
+        .line { width: 60px; height: 4px; background: var(--primary-color); margin: 10px auto; }
 
-        /* --- ABOUT --- */
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-        .about-image { position: relative; }
-        .about-image img { border-radius: 20px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
-        .about-text h3 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--secondary-color); }
-        .feature-list { margin-top: 2.5rem; display: grid; gap: 1.2rem; }
-        .feature-item { display: flex; align-items: center; gap: 15px; font-weight: 500; font-size: 1.05rem; }
-        .feature-item i { color: var(--primary-color); font-size: 1.3rem; background: #e8f5e9; padding: 12px; border-radius: 50%; box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2); }
+        /* --- IMAGES & CARDS --- */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card-img { height: 220px; width: 100%; object-fit: cover; }
+        .card-content { padding: 1.5rem; text-align: center; }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img img { border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
 
-        /* --- PRODUCTS --- */
-        .products-bg { background-color: var(--gray-bg); position: relative; z-index: 1; }
-        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; }
-        .card {
-            background: var(--white); border-radius: 20px; overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: 0.4s; text-align: center;
-            padding-bottom: 2rem; border: 1px solid transparent;
-        }
-        .card:hover { transform: translateY(-15px); box-shadow: 0 25px 50px rgba(0,0,0,0.12); border-color: rgba(76, 175, 80, 0.3); }
-        .card-img { height: 240px; width: 100%; object-fit: cover; transition: 0.5s; }
-        .card:hover .card-img { transform: scale(1.08); }
-        .card h3 { margin: 1.5rem 0 0.5rem; color: var(--secondary-color); font-size: 1.5rem; }
-        .card p { padding: 0 2rem; color: #666; font-size: 1rem; line-height: 1.5; }
-
-        /* --- LOGISTICS BANNER --- */
+        /* --- LOGISTICS & MAP --- */
         .logistics-banner {
-            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
-            color: var(--white); text-align: center; padding: 6rem 2rem; border-radius: 25px;
-            margin: 2rem 5% 6rem; box-shadow: 0 30px 60px rgba(46, 125, 50, 0.4);
-            position: relative; overflow: hidden;
+            background: var(--secondary-color); color: white; text-align: center;
+            padding: 5rem 2rem; margin: 4rem 0; border-radius: 20px;
         }
-        .logistics-banner i { font-size: 5rem; margin-bottom: 25px; display: inline-block; text-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .logistics-banner h2 { font-size: 3rem; margin-bottom: 1.5rem; }
-        .logistics-banner p { font-size: 1.25rem; max-width: 800px; margin: 0 auto; opacity: 0.9; }
-
-        /* --- MAP SECTION --- */
-        .map-section { padding: 0; height: 500px; position: relative; z-index: 0; }
-        .map-container { width: 100%; height: 100%; border: none; filter: grayscale(10%); transition: 0.5s; }
-        .map-container:hover { filter: grayscale(0%); }
+        .map-container { width: 100%; height: 450px; border: none; filter: grayscale(10%); }
 
         /* --- FOOTER --- */
-        footer { background-color: #111; color: #bbb; padding: 6rem 5% 2rem; font-size: 1rem; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 4rem; max-width: 1200px; margin: 0 auto 5rem; }
-        .footer-col h4 { font-size: 1.4rem; margin-bottom: 2rem; color: var(--white); position: relative; }
-        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 40px; height: 3px; background: var(--primary-color); }
-        .footer-col ul li { margin-bottom: 1.2rem; display: flex; align-items: center; }
-        .footer-col ul li a:hover { color: var(--primary-color); transform: translateX(5px); }
-        .footer-col i { width: 30px; color: var(--primary-color); font-size: 1.1rem; }
-        .social-links a { 
-            display: inline-flex; justify-content: center; align-items: center;
-            width: 45px; height: 45px; background: #222; border-radius: 50%; 
-            margin-right: 15px; color: var(--white); transition: 0.3s; border: 1px solid #333;
-        }
-        .social-links a:hover { background: var(--primary-color); border-color: var(--primary-color); transform: translateY(-5px); }
-        .copyright { text-align: center; border-top: 1px solid #222; padding-top: 2.5rem; margin-top: 2rem; font-size: 0.9rem; }
+        footer { background: #222; color: #ccc; padding: 4rem 5% 1rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .social-links a { margin-right: 15px; font-size: 1.2rem; }
+        .copyright { text-align: center; border-top: 1px solid #444; padding-top: 2rem; font-size: 0.9rem; }
 
         /* --- RESPONSIVE --- */
-        @media (max-width: 1024px) {
-            .hero-content h1 { font-size: 3.5rem; }
-            .about-grid { gap: 3rem; }
-        }
-
         @media (max-width: 768px) {
-            header { padding: 0.8rem 0; }
-            .logo-img { height: 55px; } /* Logo más pequeño en móvil */
-            .navbar { padding: 0 5%; flex-wrap: wrap; }
-            .menu-toggle { display: block; order: 3; font-size: 1.8rem; }
-            .lang-selector { margin-left: auto; margin-right: 25px; order: 2; border: none; padding-left: 0; }
-            
-            .nav-group { 
-                width: 100%; order: 4; display: none; flex-direction: column; 
-                background: var(--white); padding: 30px 5%; border-top: 1px solid #f0f0f0;
-                position: absolute; top: 100%; left: 0; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            }
-            .nav-group.active { display: flex; }
-            .nav-links { flex-direction: column; width: 100%; text-align: center; gap: 1.5rem; }
-            .nav-links a { font-size: 1.1rem; display: block; width: 100%; padding: 5px 0; }
-            .nav-links a::after { bottom: 0; }
-            .cta-btn { width: 80%; margin-top: 1rem; }
-            
-            .hero-content h1 { font-size: 2.5rem; }
-            .hero-content p { font-size: 1.1rem; }
-            .section { padding: 5rem 5%; }
+            .navbar { flex-wrap: wrap; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; width: 100%; flex-direction: column; text-align: center; margin-top: 1rem; }
+            .nav-links.active { display: flex; }
             .about-grid { grid-template-columns: 1fr; }
-            .about-image { order: -1; margin-bottom: 2rem; }
-            .logistics-banner h2 { font-size: 2.2rem; }
-            .logistics-banner i { font-size: 4rem; }
-            .map-section { height: 400px; }
+            .hero-content h1 { font-size: 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <header id="header">
+    <header>
         <nav class="navbar">
-            <a href="#" class="logo">
-                <img src="https://www.polavi-polavcek.si/wp-content/uploads/2021/03/cropped-polavcek-logo-1.png" alt="Polavi Polavček Logo" class="logo-img">
-            </a>
             
-            <div class="lang-selector">
-                <span class="active">SLO</span> &nbsp;|&nbsp; <span>ENG</span>
-            </div>
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i> Polavček
+            </a>
 
             <div class="menu-toggle" id="mobile-menu">
                 <i class="fas fa-bars"></i>
             </div>
 
-            <div class="nav-group">
-                <ul class="nav-links">
-                    <li><a href="#domov">Domov</a></li>
-                    <li><a href="#o-nas">O nas</a></li>
-                    <li><a href="#ponudba">Ponudba</a></li>
-                    <li><a href="#logistika">Logistika</a></li>
-                    <li><a href="#kontakt" class="cta-btn">Kontakt</a></li>
-                </ul>
-            </div>
+            <ul class="nav-links">
+                <li><a href="#domov">Domov</a></li>
+                <li><a href="#o-nas">O nas</a></li>
+                <li><a href="#ponudba">Ponudba</a></li>
+                <li><a href="#logistika">Logistika</a></li>
+                <li><a href="#kontakt" class="cta-btn">Kontakt</a></li>
+            </ul>
         </nav>
     </header>
 
     <section id="domov" class="hero">
-        <div class="hero-content" data-aos="zoom-out" data-aos-duration="1200">
+        <div class="hero-content" data-aos="zoom-in">
             <h1>Vsak dan sveža<br>zelenjava in sadje</h1>
-            <p>Najboljša kakovost, lokalna pridelava in pristni okusi narave neposredno do vas.</p>
-            <a href="#ponudba" class="hero-btn">Oglejte si ponudbo <i class="fas fa-arrow-right" style="margin-left: 10px;"></i></a>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Kakovost in svežina neposredno do vas.</p>
+            <a href="#ponudba" class="hero-btn">Oglejte si ponudbo</a>
         </div>
     </section>
 
@@ -258,168 +152,106 @@
             <div class="line"></div>
         </div>
         <div class="about-grid">
-            <div class="about-image" data-aos="fade-right" data-aos-delay="200">
-                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Trgovina s sadjem">
+            <div class="about-img" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80" alt="Sveže sadje">
             </div>
-            <div class="about-text" data-aos="fade-left" data-aos-delay="400">
+            <div class="about-text" data-aos="fade-left">
                 <h3>Sveže, zdravo in lokalno</h3>
-                <p>Veselimo se, da ste se odločili obiskati našo spletno stran. Pri Polavčku boste našli najboljše sveže sadje in zelenjavo. Naša ekipa je posvečena zagotavljanju najvišje kakovosti in svežine vsak dan.</p>
-                <p>Z dolgoletno tradicijo zagotavljamo le najboljše za vašo mizo, neposredno od preverjenih pridelovalcev.</p>
-                
-                <div class="feature-list">
-                    <div class="feature-item">
-                        <i class="fas fa-check"></i> <span>Stroga kontrola kakovosti</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-tractor"></i> <span>Podpora lokalnim kmetom</span>
-                    </div>
-                    <div class="feature-item">
-                        <i class="fas fa-truck-fast"></i> <span>Vsakodnevna dostava svežine</span>
-                    </div>
-                </div>
+                <p>Pri Polavčku boste našli najboljše sveže sadje in zelenjavo. Naša ekipa je posvečena zagotavljanju najvišje kakovosti in svežine vsak dan.</p>
+                <ul style="margin-top: 1rem; font-weight: 500;">
+                    <li><i class="fas fa-check" style="color:var(--primary-color)"></i> Brez kemikalij</li>
+                    <li><i class="fas fa-check" style="color:var(--primary-color)"></i> Lokalna pridelava</li>
+                    <li><i class="fas fa-check" style="color:var(--primary-color)"></i> Vsakodnevna dostava</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <section id="ponudba" class="section products-bg">
+    <section id="ponudba" class="section" style="background: #f9f9f9;">
         <div class="section-title" data-aos="fade-up">
             <h2>Naša Ponudba</h2>
             <div class="line"></div>
-            <p style="margin-top: 15px; color: #666; font-size: 1.1rem;">Izbrano z ljubeznijo do narave in zdravja</p>
         </div>
-        
         <div class="grid-container">
             <div class="card" data-aos="fade-up" data-aos-delay="100">
-                <div style="overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Zelenjava" class="card-img">
+                <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=600&q=80" alt="Zelenjava" class="card-img">
+                <div class="card-content">
+                    <h3>Sveža Zelenjava</h3>
+                    <p>Sezonska in lokalno pridelana zelenjava.</p>
                 </div>
-                <h3>Sveža Zelenjava</h3>
-                <p>Bogata izbira sezonske in lokalno pridelane zelenjave za vaše zdravje in vitalnost.</p>
             </div>
-            <div class="card" data-aos="fade-up" data-aos-delay="250">
-                <div style="overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Sadje" class="card-img">
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=600&q=80" alt="Sadje" class="card-img">
+                <div class="card-content">
+                    <h3>Sveže Sadje</h3>
+                    <p>Sočno in sladko sadje, polno vitaminov.</p>
                 </div>
-                <h3>Sveže Sadje</h3>
-                <p>Sočno, sladko in polno vitaminov. Sadje, nabrano v trenutku idealne zrelosti.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1523472721958-978152f4d69b?auto=format&fit=crop&w=600&q=80" alt="Eksotično" class="card-img">
+                <div class="card-content">
+                    <h3>Eksotično & Agrumi</h3>
+                    <p>Okusi sveta na vaši dlani.</p>
+                </div>
             </div>
             <div class="card" data-aos="fade-up" data-aos-delay="400">
-                <div style="overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1523472721958-978152f4d69b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Eksotično" class="card-img">
+                <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e3?auto=format&fit=crop&w=600&q=80" alt="Oreščki" class="card-img">
+                <div class="card-content">
+                    <h3>Shramba</h3>
+                    <p>Oreščki, semena, stročnice in sokovi.</p>
                 </div>
-                <h3>Eksotično & Agrumi</h3>
-                <p>Okusi sveta na vaši dlani. Najboljši agrumi in tropski sadeži skozi vse leto.</p>
-            </div>
-            <div class="card" data-aos="fade-up" data-aos-delay="550">
-                <div style="overflow: hidden;">
-                    <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Oreščki" class="card-img">
-                </div>
-                <h3>Shramba & Več</h3>
-                <p>Zdravi oreščki, semena, stročnice, naravni sokovi in izbor vrhunskih vin.</p>
             </div>
         </div>
     </section>
 
-    <div id="logistika">
-        <section class="logistics-banner" data-aos="zoom-in" data-aos-offset="200">
-            <i class="fas fa-truck-moving"></i>
+    <div id="logistika" class="section">
+        <div class="logistics-banner" data-aos="zoom-in">
+            <i class="fas fa-truck-moving" style="font-size: 3rem; margin-bottom: 20px;"></i>
             <h2>POLAVI LOGISTIKA d.o.o.</h2>
-            <p>Zanesljiva distribucija in logistika svežega blaga po vsej Sloveniji. Zagotavljamo hitrost, točnost in ohranjanje hladne verige za maksimalno kakovost.</p>
-        </section>
+            <p>Zanesljiva distribucija svežega blaga po vsej Sloveniji.</p>
+        </div>
     </div>
 
-    <section class="map-section" data-aos="fade" data-aos-duration="1500">
-        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d88875.97688504876!2d16.11379777684254!3d46.40880667287856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476f4b08c51809c7%3A0x400f81c823fec00!2sOrmo%C5%BE%2C%20Slovenia!5e0!3m2!1sen!2ses!4v1698765432100!5m2!1sen!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <section style="padding: 0;" data-aos="fade">
+        <iframe class="map-container" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d88925.54673846666!2d16.115852958203125!3d46.40938899999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476f4e648c660707%3A0xc665191263001859!2sOrmo%C5%BE!5e0!3m2!1ssl!2ssi!4v1700000000000!5m2!1ssl!2ssi" allowfullscreen="" loading="lazy"></iframe>
     </section>
 
     <footer id="kontakt">
         <div class="footer-grid">
-            <div class="footer-col">
-                <h4>O Polavčku</h4>
-                <p>Smo družinsko podjetje z jasno vizijo: vsakemu gospodinjstvu in partnerju v Sloveniji ponuditi najbolj kakovostno sadje in zelenjavo po pošteni ceni.</p>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Polavček</h4>
+                <p>Družinsko podjetje z dolgoletno tradicijo.</p>
             </div>
-            <div class="footer-col">
-                <h4>Hitre Povezave</h4>
-                <ul>
-                    <li><a href="#domov"><i class="fas fa-chevron-right"></i> Domov</a></li>
-                    <li><a href="#ponudba"><i class="fas fa-chevron-right"></i> Ponudba</a></li>
-                    <li><a href="#logistika"><i class="fas fa-chevron-right"></i> Logistika</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Polavčkov tek</a></li>
-                </ul>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Kontakt</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Ormož, Slovenija</p>
+                <p><i class="fas fa-phone"></i> +386 (0)2 741 64 10</p>
+                <p><i class="fas fa-envelope"></i> info@polavi.si</p>
             </div>
-            <div class="footer-col">
-                <h4>Kontakt</h4>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Ormož, Slovenija</li>
-                    <li><i class="fas fa-phone-alt"></i> +386 (0)2 741 64 10</li>
-                    <li><i class="fas fa-envelope"></i> info@polavi.si</li>
-                    <li><i class="fas fa-clock"></i> Pon - Pet: 8:00 - 16:00</li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Sledite nam</h4>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Social</h4>
                 <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
         </div>
         <div class="copyright">
-            <p>© 2026 Polavi logistika d.o.o. | Vse pravice pridržane. | Oblikovano z <i class="fas fa-heart" style="color: var(--primary-color);"></i></p>
+            <p>&copy; 2026 Polavi logistika d.o.o.</p>
         </div>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
     <script>
-        // Inicializar animaciones (AOS)
-        AOS.init({
-            offset: 100,
-            once: true, // La animación solo ocurre una vez al bajar
-            duration: 800,
-            easing: 'ease-in-out-quad',
-        });
-
-        // Lógica del Menú Móvil
+        AOS.init();
+        
         const menuToggle = document.getElementById('mobile-menu');
-        const navGroup = document.querySelector('.nav-group');
-        const menuIcon = menuToggle.querySelector('i');
-
+        const navLinks = document.querySelector('.nav-links');
+        
         menuToggle.addEventListener('click', () => {
-            navGroup.classList.toggle('active');
-            // Cambiar icono de hamburguesa a X
-            if(navGroup.classList.contains('active')) {
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-times');
-            } else {
-                menuIcon.classList.remove('fa-times');
-                menuIcon.classList.add('fa-bars');
-            }
-        });
-
-        // Cerrar menú al hacer click en un enlace (UX móvil)
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navGroup.classList.contains('active')) {
-                    navGroup.classList.remove('active');
-                    menuIcon.classList.remove('fa-times');
-                    menuIcon.classList.add('fa-bars');
-                }
-            });
-        });
-
-        // Efecto de sombra en el Header al hacer scroll
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = "0 4px 25px rgba(0,0,0,0.1)";
-                header.style.background = "rgba(255, 255, 255, 0.99)";
-            } else {
-                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.05)";
-                header.style.background = "rgba(255, 255, 255, 0.98)";
-            }
+            navLinks.classList.toggle('active');
         });
     </script>
+
 </body>
 </html>
